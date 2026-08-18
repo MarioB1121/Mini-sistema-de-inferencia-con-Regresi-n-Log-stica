@@ -1,3 +1,4 @@
+"""""
 ¿Por qué el modelo se entrena fuera de la API y no dentro de /predict?
 Se hace asi porque entrenar puede tardar bastente tiempo dependiendo la cantidad de los datos pero la prediccion es mas rapida. Se entrena una ves y 
 se guarda el modelo ya entrenado para que la API solo consuma dicho modelo y lo cargue para usar. 
@@ -22,3 +23,12 @@ predicciones las cuales serian buenas en un caso aislado y no en la vida diaria.
 ¿Qué ocurriría si mañana cambia la estructura de los datos enviados por el frontend?
 Lo que pasaria seria que el modelo se podria romper ya que no encuentra un campo esperado o podria pasar que el modelo hari apreddiciones erroneas.
 
+Interpretacion de las metricas
+
+Accuracy: Mide que tan bien se acierta en la clase mayoritaria y puede dar una impresion falsas de buen desempeno aunque 
+el modelo casi no identifique a los clientes interesados.
+Recall: Nos indica qu eel modelo detecta que un poco mas de la mitad de los clientes realmente contratarian. 
+Precision: Nos indica que de cada 100 clientes interesados aproximadamente solo 16 contratan realmente.
+F1-Score: Nos refleja el balance entre esa precision baja y ese recall moderado
+
+"""
