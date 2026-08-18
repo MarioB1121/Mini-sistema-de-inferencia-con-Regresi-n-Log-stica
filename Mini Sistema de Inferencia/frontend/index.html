@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estimador de propensión — Depósito a plazo</title>
+</head>
+<body>
+  <h1>Estimador de propensión</h1>
+
+  <form id="predict-form">
+    <label>Edad:
+      <input type="number" id="age" min="18" max="100" value="30" required>
+    </label><br><br>
+
+    <label>Ocupación:
+      <select id="job">
+        <option value="admin.">admin.</option>
+        <option value="technician">technician</option>
+        <option value="services">services</option>
+        <option value="management">management</option>
+        <option value="retired">retired</option>
+        <option value="blue-collar">blue-collar</option>
+        <option value="unemployed">unemployed</option>
+        <option value="entrepreneur">entrepreneur</option>
+        <option value="housemaid">housemaid</option>
+        <option value="student">student</option>
+        <option value="self-employed">self-employed</option>
+        <option value="unknown">unknown</option>
+      </select>
+    </label><br><br>
+
+    <label>Estado civil:
+      <select id="marital">
+        <option value="married">married</option>
+        <option value="single">single</option>
+        <option value="divorced">divorced</option>
+      </select>
+    </label><br><br>
+
+    <label>Educación:
+      <select id="education">
+        <option value="primary">primary</option>
+        <option value="secondary">secondary</option>
+        <option value="tertiary">tertiary</option>
+        <option value="unknown">unknown</option>
+      </select>
+    </label><br><br>
+
+    <label>Balance anual promedio:
+      <input type="number" id="balance" value="0" required>
+    </label><br><br>
+
+    <label>¿Tiene crédito hipotecario?
+      <select id="housing">
+        <option value="yes">Sí</option>
+        <option value="no">No</option>
+      </select>
+    </label><br><br>
+
+    <label>¿Tiene préstamo personal?
+      <select id="loan">
+        <option value="yes">Sí</option>
+        <option value="no">No</option>
+      </select>
+    </label><br><br>
+
+    <label>Número de contactos en la campaña:
+      <input type="number" id="campaign" min="1" value="1" required>
+    </label><br><br>
+
+    <button type="submit">Estimar propensión</button>
+  </form>
+
+  <div id="resultado"></div>
+
+  <script>
+    const API_URL = "http://127.0.0.1:8000/predict";
+    const form = document.getElementById("predict-form");
+    const resultadoDiv = document.getElementById("resultado");
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const payload = {
+        age: parseInt(document.getElementById("age").value),
+        job: document.getElementById("job").value,
+        marital: document.getElementById("marital").value,
+        education: document.getElementById("education").value,
+        balance: parseInt(document.getElementById("balance").value),
+        housing: document.getElementById("housing").value,
+        loan: document.getElementById("loan").value,
+        campaign: parseInt(document.getElementById("campaign").value),
+      };
+
+      resultadoDiv.innerHTML = "Calculando...";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          resultadoDiv.innerHTML = `<p style="color:red">Error: ${JSON.stringify(errorData.detail)}</p>`;
+          return;
+        }
+
+        const data = await response.json();
+        resultadoDiv.innerHTML = `
+          <h3>Resultado</h3>
+          <p>Probabilidad estimada: ${(data.probability * 100).toFixed(1)}%</p>
+          <p>Predicción: ${data.prediction}</p>
+          <p>Clasificación: ${data.classification}</p>
+        `;
+      } catch (err) {
+        resultadoDiv.innerHTML = `<p style="color:red">Error de conexión: ${err.message}</p>`;
+      }
+    });
+  </script>
+</body>
+</html>

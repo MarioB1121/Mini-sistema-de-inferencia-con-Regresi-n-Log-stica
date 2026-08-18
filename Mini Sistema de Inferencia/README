@@ -1,0 +1,24 @@
+¿Por qué el modelo se entrena fuera de la API y no dentro de /predict?
+Se hace asi porque entrenar puede tardar bastente tiempo dependiendo la cantidad de los datos pero la prediccion es mas rapida. Se entrena una ves y 
+se guarda el modelo ya entrenado para que la API solo consuma dicho modelo y lo cargue para usar. 
+
+¿Por qué es importante utilizar durante inferencia exactamente el mismo preprocesamiento utilizado durante entrenamiento?
+Porque el modelo fue entrenado con cierta escala y formato, si se cambia el preprocesamiento y se le da un input distinto a lo que se le habia dado para 
+entrenarlo, la prediccion va a perder sentido. Por eso se guarda completo el pipeline completo y no solo el modelo
+
+¿Qué diferencia existe entre predict() y predict_proba() en este problema?
+predict(): devuelve la clase final con 0 y 1 usando un umbral fijo
+predict_proba(): devuelve la probabilidad continua de cada clase.
+
+Si el modelo devuelve una probabilidad de 0.72, ¿qué significa ese valor y qué NO significa?
+Significa que los clientes con caracteristicas parecidas a las de ese cliente, contrataron el 72% de las veces. Sin emabargo, no significa que 
+que haya un 72% de seguridad de qu esea verdad, solo refleja que tan seguido paso en casos similares.
+
+¿Por qué duration no debería utilizarse en este sistema si queremos hacer la predicción antes de contactar al cliente?
+duration es la duracion de la llamada y si el modelo se entrena con esta variable haria una especie de trampa ya que despues de cada llamda larga 
+casi siempre hay una venta y si tendria buenos resultados en las pruebas pero en la vida real primero se predice antes de llamar y haria 
+predicciones las cuales serian buenas en un caso aislado y no en la vida diaria.
+
+¿Qué ocurriría si mañana cambia la estructura de los datos enviados por el frontend?
+Lo que pasaria seria que el modelo se podria romper ya que no encuentra un campo esperado o podria pasar que el modelo hari apreddiciones erroneas.
+
